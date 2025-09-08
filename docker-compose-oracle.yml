@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: oracle-xe
+    restart: unless-stopped
+    environment:
+      ORACLE_PASSWORD: admin      # Senha para o usuário SYS e SYSTEM
+      APP_USER: appuser           # Usuário adicional opcional
+      APP_USER_PASSWORD: apppass  # Senha do usuário adicional
+    ports:
+      - "1521:1521"  # Porta de conexão padrão Oracle
+      - "5500:5500"  # Porta opcional do Enterprise Manager (se habilitado)
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    platform: linux/arm64
+
+volumes:
+  oracle-data:
+    driver: local
